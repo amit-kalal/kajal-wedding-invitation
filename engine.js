@@ -81,7 +81,7 @@
       locale: "en-IN",
     },
     hi: {
-      dear: (f) => `ಆತ್ಮೀಯ ${f} ಕುಟುಂಬದವರಿಗೆ`, dearSub: "ಹಾರ್ದಿಕ ಆಮಂತ್ರಣ",
+      dear: (f) => `ಆತ್ಮೀಯ ${f}`, dearSub: "ಹಾರ್ದಿಕ ಆಮಂತ್ರಣ",
       invited: "ಹಾರ್ದಿಕ ಆಮಂತ್ರಣ", invitedSub: (c) => `${c}ದಲ್ಲಿ ನಡೆಯುವ ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕೆ`,
       hint: { envelope: "ತೆರೆಯಲು ಮುದ್ರೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ", doors: "ತೆರೆಯಲು ಬಾಗಿಲನ್ನು ಸ್ಪರ್ಶಿಸಿ", curtains: "ಪರದೆ ಸರಿಸಲು ಸ್ಪರ್ಶಿಸಿ", newspaper: "ಸುದ್ದಿ ಓದಲು ಸ್ಪರ್ಶಿಸಿ", lotus: "ತೆರೆಯಲು ಕಮಲವನ್ನು ಸ್ಪರ್ಶಿಸಿ", lamp: "ದೀಪ ಬೆಳಗಿಸಲು ಸ್ಪರ್ಶಿಸಿ", chandelier: "ದೀಪ ಬೆಳಗಿಸಲು ಸ್ಪರ್ಶಿಸಿ", rice: "ಅಕ್ಷತೆ ಹಾಕಲು ಸ್ಪರ್ಶಿಸಿ", bandhani: "ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ", kohbar: "ಚಿತ್ರಿಸಲು ಸ್ಪರ್ಶಿಸಿ" },
       openLabel: "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ತೆರೆಯಿರಿ",
@@ -111,7 +111,7 @@
       send: "ಉತ್ತರ ಕಳುಹಿಸಿ",
       rsvpNote: "ಕಳುಹಿಸಿದ ತಕ್ಷಣ ನಿಮ್ಮ ಉತ್ತರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಸಿದ್ಧವಾಗುತ್ತದೆ.",
       needFamily: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ.",
-      confirmT: "ನಿಮ್ಮ ಉತ್ತರ", confirmFrom: (f) => `${f} ಕುಟುಂಬದ ಕಡೆಯಿಂದ`, notComing: "ಬರಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ",
+      confirmT: "ನಿಮ್ಮ ಉತ್ತರ", confirmFrom: (f) => `${f} ಕಡೆಯಿಂದ`, notComing: "ಬರಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ",
       confirmNote: (c) => `ಇದು ${c} ಅವರಿಗೆ ತಲುಪುತ್ತದೆ. ವಾಟ್ಸಾಪ್‌ನಲ್ಲೂ ತೆರೆಯುತ್ತದೆ.`,
       confirmSend: "ಕಳುಹಿಸಿ", confirmBack: "ಬದಲಾಯಿಸಿ",
       doneT: "ಧನ್ಯವಾದಗಳು", doneLine: (c) => `ನಿಮ್ಮ ಉತ್ತರ ${c} ಅವರಿಗೆ ತಲುಪಿದೆ.`, doneChange: "ಉತ್ತರ ಬದಲಾಯಿಸಿ",
@@ -557,9 +557,7 @@
   // greets the same way (familyGreeting in lib/wedding.ts). The RSVP form starts with the English one,
   // which the couple's Replies tab matches to the family.
   const greetName = (l = lang) => {
-    const n = ((l === "hi" && family?.hi) || family?.name || "").trim();
-    if (!n || family.asTyped || /^(shri|shree|sri|smt\.?|shrimati|dr\.?|mr\.?|mrs\.?|ms\.?|श्री|श्रीमती|डॉ\.?|শ্রী|শ্রীমতী|শ্ৰী|শ্ৰীমতী|ਸ੍ਰੀ|ਸ਼੍ਰੀ|ਸ੍ਰੀਮਤੀ|ਸ਼੍ਰੀਮਤੀ|جناب|محترم|محترمہ|ڈاکٹر|శ్రీ|శ్రీమతి|શ્રી|શ્રીમતી|திரு|திருமதி)\s|\s(ji|जी|ਜੀ|గారు|જી|அவர்கள்)$/i.test(n)) return n;
-    return `${n.replace(/\s+(family|parivar|pariwar|परिवार|कुटुंब|कुटुंबीय|পরিবার|পৰিয়াল|ਪਰਿਵਾਰ|خاندان|కుటుంబం|પરિવાર|குடும்பம்)$/i, "")} ${l === "hi" ? PK()?.meta.family || "परिवार" : "family"}`;
+    return ((l === "hi" && family?.hi) || family?.name || "").trim();
   };
   // Keep "Shri" with the name after it and "&" with the name before it, so lines never break between
   // them, in every script (a Marathi card's सौ. and व only on a Marathi invite, since Hindi writes them too).
@@ -627,7 +625,7 @@
     // The builder's preview, loaded again after every edit: no entrance animations (engine.css).
     if (params.has("quiet")) document.documentElement.classList.add("quiet");
 
-    family = data.families?.find((f) => f.name.toLowerCase() === familyParam.toLowerCase()) || (familyParam ? { name: familyParam, group: params.get("g") || "all" } : null);
+    family = data.families?.find((f) => f.name.toLowerCase() === familyParam.toLowerCase()) || (familyParam ? { name: familyParam, asTyped: true, group: params.get("g") || "all" } : null);
     group = family?.group || params.get("g") || "all";
 
     applyTheme();
