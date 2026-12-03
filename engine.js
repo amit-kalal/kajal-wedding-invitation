@@ -619,7 +619,7 @@
     }
     // ?lang= is "en", "hi" or the second language's own code ("mr"): the last two are the same page.
     const asked = params.get("lang");
-    lang = asked === "en" || asked === "hi" ? asked : asked && asked === L2 ? "hi" : data.lang || "en";
+    lang = asked === "en" || asked === "hi" ? asked : (asked === "kn" || (asked && asked === L2)) ? "hi" : data.lang || "en";
     setTag();
     document.body.dataset.theme = theme.id;
     // The builder's preview, loaded again after every edit: no entrance animations (engine.css).
