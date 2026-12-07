@@ -1663,7 +1663,7 @@
         ${has(data.signoff) ? `<p class="so-text" ${LA()}>${String(pick(data.signoff)).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
         ${logoMark("so-logo")}
         <p class="so-names" ${LA()}>${names}</p>
-        <div class="made" style="display:inline-flex;align-items:center;gap:6px;margin-top:30px;font-size:14px;color:var(--ink-soft);"><span ${LA()}>${lang === "hi" ? "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ರಚನೆ:" : "Invite Created by"}</span> <strong style="color:var(--ink);letter-spacing:0.04em;">Nikita & Amit</strong></div>
+        <div class="made" style="display:inline-flex;align-items:center;gap:6px;margin-top:30px;font-size:14px;color:var(--ink-soft);"><span ${LA()}>${lang === "hi" ? "ಆಹ್ವಾನ ಪತ್ರಿಕೆ ರಚನೆ:" : "Invite Created by"}</span> <strong style="color:var(--ink);letter-spacing:0.04em;">Nikita & Amit</strong><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;color:#c62828;flex:0 0 auto;"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7Z" fill="currentColor"/></svg></div>
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
     drawArch();
