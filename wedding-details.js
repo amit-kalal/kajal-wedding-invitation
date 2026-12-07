@@ -265,7 +265,7 @@ window.SAATH = {
     // --------------------------------------------------------------------------
     // 9. WHATSAPP RSVP SETTINGS
     // --------------------------------------------------------------------------
-    rsvp: true,
+    rsvp: false,
     rsvpBy: "2026-12-10",
     rsvpPhone: "919743933689", // Host's WhatsApp number with country code (e.g., 91 for India)
 
